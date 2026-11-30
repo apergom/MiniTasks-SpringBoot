@@ -2,6 +2,7 @@ package es.daw2a.minitasks.web;
 
 import es.daw2a.minitasks.domain.Task;
 import es.daw2a.minitasks.dto.CreateTaskDTO;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,8 +33,10 @@ public class TaskControllerV1 {
     }
 
     @GetMapping("/{id}")
-    public Task get(@PathVariable("id") Long id) {
-        return Optional.ofNullable(store.get(id)).orElseThrow();
+    public ResponseEntity<Task> get(@PathVariable("id") Long id) {
+        return Optional.ofNullable(store.get(id))
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
