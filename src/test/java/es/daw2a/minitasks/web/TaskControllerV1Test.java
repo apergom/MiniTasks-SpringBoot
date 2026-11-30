@@ -26,6 +26,20 @@ class TaskControllerV1Test {
     }
 
     @Test
+    void getsExistingTask() throws Exception {
+        mvc.perform(post("/v1/tasks")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Comprar leche\"}"))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/v1/tasks/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.title").value("Comprar leche"))
+                .andExpect(jsonPath("$.done").value(false));
+    }
+
+    @Test
     void listsTasks() throws Exception {
         mvc.perform(post("/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
