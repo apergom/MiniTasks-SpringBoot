@@ -3,6 +3,7 @@ package es.daw2a.minitasks.web;
 import es.daw2a.minitasks.domain.Task;
 import es.daw2a.minitasks.dto.CreateTaskDTO;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,6 +13,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -27,6 +29,11 @@ public class TaskControllerV1 {
     @GetMapping
     public List<Task> list() {
         return new ArrayList<>(store.values());
+    }
+
+    @GetMapping("/{id}")
+    public Task get(@PathVariable("id") Long id) {
+        return Optional.ofNullable(store.get(id)).orElseThrow();
     }
 
     @PostMapping
